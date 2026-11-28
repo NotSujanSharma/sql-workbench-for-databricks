@@ -1,0 +1,48 @@
+# Publishes to the VS Code Marketplace (Trusted Publishing, no stored token) and creates a
+# GitHub release with the same .vsix, whenever a version tag like v0.2.0 is pushed.
+# The Marketplace policy must name this repository and the workflow file "publish.yml".
+name: Publish
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write # create the GitHub release
+  id-token: write # exchange the GitHub OIDC token for a Marketplace credential
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: npm ci
+
+      - run: npm test
+
+      - name: Check the tag matches package.json
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match package.json version $version"
+            exit 1
+          fi
+
+      - name: Package
+        run: npm run package
+
+      - name: Publish to the VS Code Marketplace
+        run: npx vsce publish --oidc --packagePath sql-workbench-for-databricks-*.vsix
+
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          awk -v heading="## $version" '$0 == heading { found = 1; next } /^## / { found = 0 } found' CHANGELOG.md > notes.md
+          gh release create "$GITHUB_REF_NAME" sql-workbench-for-databricks-*.vsix --title "SQL Workbench for Databricks $version" --notes-file notes.md

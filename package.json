@@ -1,0 +1,934 @@
+{
+  "name": "sql-workbench-for-databricks",
+  "displayName": "SQL Workbench for Databricks",
+  "description": "Run SQL on Databricks SQL warehouses from VS Code: browse Unity Catalog, autocomplete, results grid, query history, corporate certificate support, and an MCP server so Copilot can query safely. Unofficial, not affiliated with Databricks.",
+  "version": "0.1.0",
+  "private": true,
+  "publisher": "notsujansharma",
+  "license": "MIT",
+  "author": {
+    "name": "Sujan Sharma"
+  },
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NotSujanSharma/sql-workbench-for-databricks.git"
+  },
+  "bugs": {
+    "url": "https://github.com/NotSujanSharma/sql-workbench-for-databricks/issues"
+  },
+  "homepage": "https://github.com/NotSujanSharma/sql-workbench-for-databricks#readme",
+  "galleryBanner": {
+    "color": "#1B3139",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Data Science",
+    "Other",
+    "AI"
+  ],
+  "keywords": [
+    "databricks",
+    "databricks sql",
+    "sql warehouse",
+    "unity catalog",
+    "sql",
+    "spark sql",
+    "azure databricks",
+    "mcp",
+    "copilot"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "dbsqlWorkbench.addConnection",
+        "title": "Add Connection",
+        "category": "Databricks SQL",
+        "icon": "$(add)"
+      },
+      {
+        "command": "dbsqlWorkbench.editConnection",
+        "title": "Edit Connection",
+        "category": "Databricks SQL",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "dbsqlWorkbench.deleteConnection",
+        "title": "Delete Connection",
+        "category": "Databricks SQL",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "dbsqlWorkbench.connect",
+        "title": "Sign In",
+        "category": "Databricks SQL",
+        "icon": "$(sign-in)"
+      },
+      {
+        "command": "dbsqlWorkbench.disconnect",
+        "title": "Sign Out",
+        "category": "Databricks SQL",
+        "icon": "$(sign-out)"
+      },
+      {
+        "command": "dbsqlWorkbench.chooseConnection",
+        "title": "Choose Connection for This File",
+        "category": "Databricks SQL",
+        "icon": "$(database)"
+      },
+      {
+        "command": "dbsqlWorkbench.setCatalogSchema",
+        "title": "Set Catalog and Schema",
+        "category": "Databricks SQL",
+        "icon": "$(list-tree)"
+      },
+      {
+        "command": "dbsqlWorkbench.chooseWarehouse",
+        "title": "Choose Warehouse",
+        "category": "Databricks SQL",
+        "icon": "$(server-process)"
+      },
+      {
+        "command": "dbsqlWorkbench.startWarehouse",
+        "title": "Start Warehouse",
+        "category": "Databricks SQL",
+        "icon": "$(debug-start)"
+      },
+      {
+        "command": "dbsqlWorkbench.newSqlFile",
+        "title": "New SQL File",
+        "category": "Databricks SQL",
+        "icon": "$(new-file)"
+      },
+      {
+        "command": "dbsqlWorkbench.runQuery",
+        "title": "Run Statement or Selection",
+        "category": "Databricks SQL",
+        "icon": "$(play)"
+      },
+      {
+        "command": "dbsqlWorkbench.runAll",
+        "title": "Run All (Whole File)",
+        "category": "Databricks SQL",
+        "icon": "$(run-all)"
+      },
+      {
+        "command": "dbsqlWorkbench.runStatement",
+        "title": "Run Statement",
+        "category": "Databricks SQL",
+        "icon": "$(play)"
+      },
+      {
+        "command": "dbsqlWorkbench.cancelQuery",
+        "title": "Cancel Query",
+        "category": "Databricks SQL",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "dbsqlWorkbench.showDiagnostics",
+        "title": "Show Diagnostics",
+        "category": "Databricks SQL",
+        "icon": "$(pulse)"
+      },
+      {
+        "command": "dbsqlWorkbench.setUpCertificate",
+        "title": "Set Up Corporate Certificate",
+        "category": "Databricks SQL",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "dbsqlWorkbench.copyResultCsv",
+        "title": "Copy Last Result as CSV",
+        "category": "Databricks SQL"
+      },
+      {
+        "command": "dbsqlWorkbench.manageAiAccess",
+        "title": "Manage AI Access to Connections",
+        "category": "Databricks SQL",
+        "icon": "$(copilot)"
+      },
+      {
+        "command": "dbsqlWorkbench.showMcpStatus",
+        "title": "Show MCP Status",
+        "category": "Databricks SQL",
+        "icon": "$(copilot)"
+      },
+      {
+        "command": "dbsqlWorkbench.statusMenu",
+        "title": "Status Menu",
+        "category": "Databricks SQL"
+      },
+      {
+        "command": "dbsqlWorkbench.refreshConnections",
+        "title": "Refresh",
+        "category": "Databricks SQL",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "dbsqlWorkbench.useCatalogSchema",
+        "title": "Use in This File",
+        "category": "Databricks SQL",
+        "icon": "$(check)"
+      },
+      {
+        "command": "dbsqlWorkbench.previewTable",
+        "title": "Preview Rows",
+        "category": "Databricks SQL",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "dbsqlWorkbench.newQueryForTable",
+        "title": "New Query for This Table",
+        "category": "Databricks SQL",
+        "icon": "$(new-file)"
+      },
+      {
+        "command": "dbsqlWorkbench.showTableDdl",
+        "title": "Show CREATE Statement",
+        "category": "Databricks SQL",
+        "icon": "$(code)"
+      },
+      {
+        "command": "dbsqlWorkbench.copyName",
+        "title": "Copy Name",
+        "category": "Databricks SQL"
+      },
+      {
+        "command": "dbsqlWorkbench.openHistoryEntry",
+        "title": "Open in Editor",
+        "category": "Databricks SQL",
+        "icon": "$(go-to-file)"
+      },
+      {
+        "command": "dbsqlWorkbench.rerunHistoryEntry",
+        "title": "Run Again",
+        "category": "Databricks SQL",
+        "icon": "$(play)"
+      },
+      {
+        "command": "dbsqlWorkbench.copyHistoryEntry",
+        "title": "Copy SQL",
+        "category": "Databricks SQL",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "dbsqlWorkbench.deleteHistoryEntry",
+        "title": "Delete from History",
+        "category": "Databricks SQL",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "dbsqlWorkbench.searchHistory",
+        "title": "Search Query History",
+        "category": "Databricks SQL",
+        "icon": "$(search)"
+      },
+      {
+        "command": "dbsqlWorkbench.clearHistory",
+        "title": "Clear Query History",
+        "category": "Databricks SQL",
+        "icon": "$(clear-all)"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "dbsqlWorkbench.statusMenu",
+          "when": "false"
+        },
+        {
+          "command": "dbsqlWorkbench.useCatalogSchema",
+          "when": "false"
+        },
+        {
+          "command": "dbsqlWorkbench.previewTable",
+          "when": "false"
+        },
+        {
+          "command": "dbsqlWorkbench.newQueryForTable",
+          "when": "false"
+        },
+        {
+          "command": "dbsqlWorkbench.showTableDdl",
+          "when": "false"
+        },
+        {
+          "command": "dbsqlWorkbench.copyName",
+          "when": "false"
+        },
+        {
+          "command": "dbsqlWorkbench.runStatement",
+          "when": "false"
+        },
+        {
+          "command": "dbsqlWorkbench.openHistoryEntry",
+          "when": "false"
+        },
+        {
+          "command": "dbsqlWorkbench.rerunHistoryEntry",
+          "when": "false"
+        },
+        {
+          "command": "dbsqlWorkbench.copyHistoryEntry",
+          "when": "false"
+        },
+        {
+          "command": "dbsqlWorkbench.deleteHistoryEntry",
+          "when": "false"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "dbsqlWorkbench.runQuery",
+          "when": "resourceLangId == sql && !dbsqlWorkbench.queryRunning",
+          "group": "navigation@1"
+        },
+        {
+          "command": "dbsqlWorkbench.runAll",
+          "when": "resourceLangId == sql && !dbsqlWorkbench.queryRunning",
+          "group": "navigation@2"
+        },
+        {
+          "command": "dbsqlWorkbench.cancelQuery",
+          "when": "resourceLangId == sql && dbsqlWorkbench.queryRunning",
+          "group": "navigation@1"
+        },
+        {
+          "command": "dbsqlWorkbench.chooseConnection",
+          "when": "resourceLangId == sql",
+          "group": "1_dbsql@1"
+        },
+        {
+          "command": "dbsqlWorkbench.setCatalogSchema",
+          "when": "resourceLangId == sql",
+          "group": "1_dbsql@2"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "dbsqlWorkbench.addConnection",
+          "when": "view == dbsqlWorkbench.connections",
+          "group": "navigation@1"
+        },
+        {
+          "command": "dbsqlWorkbench.refreshConnections",
+          "when": "view == dbsqlWorkbench.connections",
+          "group": "navigation@2"
+        },
+        {
+          "command": "dbsqlWorkbench.newSqlFile",
+          "when": "view == dbsqlWorkbench.connections",
+          "group": "1_tools@1"
+        },
+        {
+          "command": "dbsqlWorkbench.setUpCertificate",
+          "when": "view == dbsqlWorkbench.connections",
+          "group": "1_tools@2"
+        },
+        {
+          "command": "dbsqlWorkbench.manageAiAccess",
+          "when": "view == dbsqlWorkbench.connections",
+          "group": "2_ai@1"
+        },
+        {
+          "command": "dbsqlWorkbench.showMcpStatus",
+          "when": "view == dbsqlWorkbench.connections",
+          "group": "2_ai@2"
+        },
+        {
+          "command": "dbsqlWorkbench.searchHistory",
+          "when": "view == dbsqlWorkbench.history",
+          "group": "navigation@1"
+        },
+        {
+          "command": "dbsqlWorkbench.clearHistory",
+          "when": "view == dbsqlWorkbench.history",
+          "group": "navigation@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "dbsqlWorkbench.connect",
+          "when": "view == dbsqlWorkbench.connections && viewItem == connection",
+          "group": "inline@1"
+        },
+        {
+          "command": "dbsqlWorkbench.newSqlFile",
+          "when": "view == dbsqlWorkbench.connections && viewItem == connection.active",
+          "group": "inline@1"
+        },
+        {
+          "command": "dbsqlWorkbench.disconnect",
+          "when": "view == dbsqlWorkbench.connections && viewItem == connection.active",
+          "group": "inline@2"
+        },
+        {
+          "command": "dbsqlWorkbench.connect",
+          "when": "view == dbsqlWorkbench.connections && viewItem == connection",
+          "group": "1_session@1"
+        },
+        {
+          "command": "dbsqlWorkbench.newSqlFile",
+          "when": "view == dbsqlWorkbench.connections && viewItem == connection.active",
+          "group": "1_session@1"
+        },
+        {
+          "command": "dbsqlWorkbench.chooseWarehouse",
+          "when": "view == dbsqlWorkbench.connections && viewItem == connection.active",
+          "group": "1_session@2"
+        },
+        {
+          "command": "dbsqlWorkbench.disconnect",
+          "when": "view == dbsqlWorkbench.connections && viewItem == connection.active",
+          "group": "1_session@3"
+        },
+        {
+          "command": "dbsqlWorkbench.editConnection",
+          "when": "view == dbsqlWorkbench.connections && viewItem =~ /^connection/",
+          "group": "2_manage@1"
+        },
+        {
+          "command": "dbsqlWorkbench.deleteConnection",
+          "when": "view == dbsqlWorkbench.connections && viewItem =~ /^connection/",
+          "group": "2_manage@2"
+        },
+        {
+          "command": "dbsqlWorkbench.showDiagnostics",
+          "when": "view == dbsqlWorkbench.connections && viewItem =~ /^connection/",
+          "group": "3_tools@1"
+        },
+        {
+          "command": "dbsqlWorkbench.startWarehouse",
+          "when": "view == dbsqlWorkbench.connections && viewItem == warehouse.stopped",
+          "group": "inline@1"
+        },
+        {
+          "command": "dbsqlWorkbench.chooseWarehouse",
+          "when": "view == dbsqlWorkbench.connections && viewItem =~ /^warehouse/",
+          "group": "1_warehouse@1"
+        },
+        {
+          "command": "dbsqlWorkbench.startWarehouse",
+          "when": "view == dbsqlWorkbench.connections && viewItem == warehouse.stopped",
+          "group": "1_warehouse@2"
+        },
+        {
+          "command": "dbsqlWorkbench.useCatalogSchema",
+          "when": "view == dbsqlWorkbench.connections && viewItem =~ /^(catalog|schema)$/",
+          "group": "inline@1"
+        },
+        {
+          "command": "dbsqlWorkbench.useCatalogSchema",
+          "when": "view == dbsqlWorkbench.connections && viewItem =~ /^(catalog|schema)$/",
+          "group": "1_session@1"
+        },
+        {
+          "command": "dbsqlWorkbench.newSqlFile",
+          "when": "view == dbsqlWorkbench.connections && viewItem =~ /^(catalog|schema)$/",
+          "group": "1_session@2"
+        },
+        {
+          "command": "dbsqlWorkbench.previewTable",
+          "when": "view == dbsqlWorkbench.connections && viewItem =~ /^(table|view)$/",
+          "group": "inline@1"
+        },
+        {
+          "command": "dbsqlWorkbench.previewTable",
+          "when": "view == dbsqlWorkbench.connections && viewItem =~ /^(table|view)$/",
+          "group": "1_query@1"
+        },
+        {
+          "command": "dbsqlWorkbench.newQueryForTable",
+          "when": "view == dbsqlWorkbench.connections && viewItem =~ /^(table|view)$/",
+          "group": "1_query@2"
+        },
+        {
+          "command": "dbsqlWorkbench.showTableDdl",
+          "when": "view == dbsqlWorkbench.connections && viewItem =~ /^(table|view)$/",
+          "group": "1_query@3"
+        },
+        {
+          "command": "dbsqlWorkbench.copyName",
+          "when": "view == dbsqlWorkbench.connections && viewItem =~ /^(catalog|schema|table|view|column)$/",
+          "group": "9_copy@1"
+        },
+        {
+          "command": "dbsqlWorkbench.rerunHistoryEntry",
+          "when": "view == dbsqlWorkbench.history && viewItem == historyEntry",
+          "group": "inline@1"
+        },
+        {
+          "command": "dbsqlWorkbench.copyHistoryEntry",
+          "when": "view == dbsqlWorkbench.history && viewItem == historyEntry",
+          "group": "inline@2"
+        },
+        {
+          "command": "dbsqlWorkbench.openHistoryEntry",
+          "when": "view == dbsqlWorkbench.history && viewItem == historyEntry",
+          "group": "1_open@1"
+        },
+        {
+          "command": "dbsqlWorkbench.rerunHistoryEntry",
+          "when": "view == dbsqlWorkbench.history && viewItem == historyEntry",
+          "group": "1_open@2"
+        },
+        {
+          "command": "dbsqlWorkbench.copyHistoryEntry",
+          "when": "view == dbsqlWorkbench.history && viewItem == historyEntry",
+          "group": "2_edit@1"
+        },
+        {
+          "command": "dbsqlWorkbench.deleteHistoryEntry",
+          "when": "view == dbsqlWorkbench.history && viewItem == historyEntry",
+          "group": "2_edit@2"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "dbsqlWorkbench.runQuery",
+        "key": "ctrl+enter",
+        "mac": "cmd+enter",
+        "when": "editorTextFocus && editorLangId == sql"
+      },
+      {
+        "command": "dbsqlWorkbench.runAll",
+        "key": "ctrl+shift+enter",
+        "mac": "cmd+shift+enter",
+        "when": "editorTextFocus && editorLangId == sql"
+      }
+    ],
+    "configuration": {
+      "title": "SQL Workbench for Databricks",
+      "properties": {
+        "dbsqlWorkbench.maxRows": {
+          "type": "integer",
+          "default": 1000,
+          "minimum": 1,
+          "maximum": 100000,
+          "description": "Maximum number of rows fetched and shown per statement. More rows stay on the warehouse."
+        },
+        "dbsqlWorkbench.queryTimeoutSeconds": {
+          "type": "integer",
+          "default": 0,
+          "minimum": 0,
+          "description": "Cancel a query you run from the editor after this many seconds. 0 means no limit (you can always cancel it yourself)."
+        },
+        "dbsqlWorkbench.resultsView": {
+          "type": "string",
+          "enum": [
+            "grid",
+            "outputChannel"
+          ],
+          "enumDescriptions": [
+            "Show results in the Databricks SQL Results grid in the bottom panel.",
+            "Print results as text tables in the Databricks SQL output channel only."
+          ],
+          "default": "grid",
+          "description": "Where query results are shown. The Databricks SQL output channel always keeps a text log."
+        },
+        "dbsqlWorkbench.runWithoutSelection": {
+          "type": "string",
+          "enum": [
+            "statement",
+            "file"
+          ],
+          "enumDescriptions": [
+            "Run the statement under the cursor.",
+            "Run the whole file."
+          ],
+          "default": "statement",
+          "markdownDescription": "What **Run Statement or Selection** (Ctrl+Enter / Cmd+Enter) runs when nothing is selected. **Run All** (Ctrl+Shift+Enter / Cmd+Shift+Enter) always runs the whole file."
+        },
+        "dbsqlWorkbench.codeLens": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a Run link above each SQL statement, and the file's connection, catalog and schema on the first line."
+        },
+        "dbsqlWorkbench.autocomplete": {
+          "type": "boolean",
+          "default": true,
+          "description": "Suggest catalogs, schemas, tables and columns, and show table and column details on hover, from Unity Catalog (once the connection has signed in)."
+        },
+        "dbsqlWorkbench.history.maxEntries": {
+          "type": "integer",
+          "default": 500,
+          "minimum": 0,
+          "maximum": 5000,
+          "description": "How many queries to keep in the query history (stored on this computer, without results). 0 turns history off."
+        },
+        "dbsqlWorkbench.databricksCliPath": {
+          "type": "string",
+          "default": "databricks",
+          "scope": "machine",
+          "description": "Path to the Databricks CLI, used by the 'Databricks CLI profile' sign-in mode."
+        },
+        "dbsqlWorkbench.tls.caFile": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "markdownDescription": "Your company's root certificate file (`.crt`, `.pem` or `.cer`; PEM or DER; a bundle of several is fine), for networks that inspect TLS. Trusted for every connection this extension makes: Databricks and Microsoft sign-in. Easiest to set with **Databricks SQL: Set Up Corporate Certificate**. `NODE_EXTRA_CA_CERTS` is also respected."
+        },
+        "dbsqlWorkbench.tls.useSystemCertificates": {
+          "type": "boolean",
+          "default": true,
+          "scope": "machine",
+          "description": "Also trust the certificates installed on this computer (Windows certificate store, macOS keychain, Linux system store), where IT usually installs corporate root certificates. Needs a VS Code build with Node 22.15 or later."
+        },
+        "dbsqlWorkbench.mcp.enabled": {
+          "type": "boolean",
+          "default": true,
+          "scope": "application",
+          "description": "Let GitHub Copilot (agent mode) and other MCP clients in VS Code browse Unity Catalog and query SQL warehouses through this extension."
+        },
+        "dbsqlWorkbench.mcp.allowWrites": {
+          "type": "boolean",
+          "default": false,
+          "scope": "application",
+          "description": "Allow AI agents to run statements that can change data, tables or permissions. Even when on, every such statement must be confirmed in a dialog that shows the full SQL."
+        },
+        "dbsqlWorkbench.mcp.allowedConnections": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "scope": "application",
+          "markdownDescription": "Names of saved connections that AI agents may use. Empty means none. Use `*` for all. Keep production connections out of this list unless you really need them. Run **Databricks SQL: Manage AI Access to Connections** to edit it."
+        },
+        "dbsqlWorkbench.mcp.maxRows": {
+          "type": "integer",
+          "default": 200,
+          "minimum": 1,
+          "maximum": 5000,
+          "description": "Default row limit for queries run by AI agents."
+        },
+        "dbsqlWorkbench.mcp.queryTimeoutSeconds": {
+          "type": "integer",
+          "default": 120,
+          "minimum": 5,
+          "description": "Queries run by AI agents are cancelled on the warehouse after this many seconds."
+        },
+        "dbsqlWorkbench.mcp.maxResultChars": {
+          "type": "integer",
+          "default": 60000,
+          "minimum": 2000,
+          "description": "Maximum size of one AI tool result, in characters, so large tables do not flood the AI's context."
+        }
+      }
+    },
+    "mcpServerDefinitionProviders": [
+      {
+        "id": "dbsqlWorkbench.mcp",
+        "label": "Databricks SQL"
+      }
+    ],
+    "languageModelTools": [
+      {
+        "name": "dbsql_list_connections",
+        "toolReferenceName": "dbsqlListConnections",
+        "displayName": "Databricks SQL: list Databricks SQL connections",
+        "modelDescription": "List saved Databricks SQL connections (names, sign-in modes, SQL warehouse, default catalog and schema, whether AI may use them, which one is active). Never returns secrets.",
+        "canBeReferencedInPrompt": true,
+        "when": "dbsqlWorkbench.lmToolsFallback",
+        "inputSchema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      {
+        "name": "dbsql_get_active_connection",
+        "toolReferenceName": "dbsqlGetActiveConnection",
+        "displayName": "Databricks SQL: get the active Databricks SQL connection",
+        "modelDescription": "Get the connection, catalog and schema of the user's active SQL file (or the last one used), and who it signs in as.",
+        "canBeReferencedInPrompt": true,
+        "when": "dbsqlWorkbench.lmToolsFallback",
+        "inputSchema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      {
+        "name": "dbsql_list_catalogs",
+        "toolReferenceName": "dbsqlListCatalogs",
+        "displayName": "Databricks SQL: list catalogs",
+        "modelDescription": "List the Unity Catalog catalogs this connection can see. Does not use the SQL warehouse.",
+        "canBeReferencedInPrompt": true,
+        "when": "dbsqlWorkbench.lmToolsFallback",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "connection": {
+              "description": "Saved connection name. Defaults to the active connection.",
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "dbsql_list_schemas",
+        "toolReferenceName": "dbsqlListSchemas",
+        "displayName": "Databricks SQL: list schemas",
+        "modelDescription": "List the schemas in a Unity Catalog catalog. Does not use the SQL warehouse.",
+        "canBeReferencedInPrompt": true,
+        "when": "dbsqlWorkbench.lmToolsFallback",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "connection": {
+              "description": "Saved connection name. Defaults to the active connection.",
+              "type": "string"
+            },
+            "catalog": {
+              "description": "Catalog name. Defaults to the active file's catalog.",
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "dbsql_list_tables",
+        "toolReferenceName": "dbsqlListTables",
+        "displayName": "Databricks SQL: list tables",
+        "modelDescription": "List the tables and views in a Unity Catalog schema, with their type and comment. Does not use the SQL warehouse.",
+        "canBeReferencedInPrompt": true,
+        "when": "dbsqlWorkbench.lmToolsFallback",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "connection": {
+              "description": "Saved connection name. Defaults to the active connection.",
+              "type": "string"
+            },
+            "catalog": {
+              "description": "Catalog name. Defaults to the active file's catalog.",
+              "type": "string"
+            },
+            "schema": {
+              "description": "Schema name. Defaults to the active file's schema.",
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "dbsql_search_tables",
+        "toolReferenceName": "dbsqlSearchTables",
+        "displayName": "Databricks SQL: search tables",
+        "modelDescription": "Find tables and views by name across the schemas of a catalog, with a SQL LIKE pattern (% and _), for example %order%. Does not use the SQL warehouse.",
+        "canBeReferencedInPrompt": true,
+        "when": "dbsqlWorkbench.lmToolsFallback",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "pattern": {
+              "type": "string",
+              "description": "SQL LIKE pattern for table names, for example %customer%."
+            },
+            "connection": {
+              "description": "Saved connection name. Defaults to the active connection.",
+              "type": "string"
+            },
+            "catalog": {
+              "description": "Catalog name. Defaults to the active file's catalog.",
+              "type": "string"
+            },
+            "schema_pattern": {
+              "description": "Optional SQL LIKE pattern for schema names.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "pattern"
+          ]
+        }
+      },
+      {
+        "name": "dbsql_describe_table",
+        "toolReferenceName": "dbsqlDescribeTable",
+        "displayName": "Databricks SQL: describe a table",
+        "modelDescription": "Describe a Unity Catalog table or view: columns with types, nullability, comments and partition columns, plus the table type, format and comment. Accepts catalog.schema.table. Does not use the SQL warehouse.",
+        "canBeReferencedInPrompt": true,
+        "when": "dbsqlWorkbench.lmToolsFallback",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "table": {
+              "type": "string",
+              "description": "Table name: table, schema.table or catalog.schema.table."
+            },
+            "connection": {
+              "description": "Saved connection name. Defaults to the active connection.",
+              "type": "string"
+            },
+            "catalog": {
+              "description": "Catalog name. Defaults to the active file's catalog.",
+              "type": "string"
+            },
+            "schema": {
+              "description": "Schema name. Defaults to the active file's schema.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "table"
+          ]
+        }
+      },
+      {
+        "name": "dbsql_run_query",
+        "toolReferenceName": "dbsqlRunQuery",
+        "displayName": "Databricks SQL: run a SQL query",
+        "modelDescription": "Run one Databricks SQL statement on the connection's SQL warehouse and get rows back as JSON (columns plus rows as arrays), with a timeout and a row limit. Statements that can change data, tables or permissions are refused unless the user turned on AI writes, and then each one needs the user's confirmation. Each call runs on its own (no session): use three-part names or the catalog and schema arguments. Warehouse time costs money: add LIMIT when exploring.",
+        "canBeReferencedInPrompt": true,
+        "when": "dbsqlWorkbench.lmToolsFallback",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "sql": {
+              "type": "string",
+              "description": "One SQL statement."
+            },
+            "connection": {
+              "description": "Saved connection name. Defaults to the active connection.",
+              "type": "string"
+            },
+            "catalog": {
+              "description": "Catalog name. Defaults to the active file's catalog.",
+              "type": "string"
+            },
+            "schema": {
+              "description": "Schema name. Defaults to the active file's schema.",
+              "type": "string"
+            },
+            "max_rows": {
+              "description": "Maximum rows to return. Defaults to the dbsqlWorkbench.mcp.maxRows setting.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5000
+            }
+          },
+          "required": [
+            "sql"
+          ]
+        }
+      },
+      {
+        "name": "dbsql_explain_query",
+        "toolReferenceName": "dbsqlExplainQuery",
+        "displayName": "Databricks SQL: explain a SQL query",
+        "modelDescription": "Get the Databricks SQL query plan (EXPLAIN) for one statement without running it.",
+        "canBeReferencedInPrompt": true,
+        "when": "dbsqlWorkbench.lmToolsFallback",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "sql": {
+              "type": "string",
+              "description": "One SQL statement to explain."
+            },
+            "connection": {
+              "description": "Saved connection name. Defaults to the active connection.",
+              "type": "string"
+            },
+            "catalog": {
+              "description": "Catalog name. Defaults to the active file's catalog.",
+              "type": "string"
+            },
+            "schema": {
+              "description": "Schema name. Defaults to the active file's schema.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "sql"
+          ]
+        }
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "dbsqlWorkbench",
+          "title": "Databricks SQL",
+          "icon": "media/sidebar.svg"
+        }
+      ],
+      "panel": [
+        {
+          "id": "dbsqlWorkbenchResults",
+          "title": "Databricks SQL Results",
+          "icon": "media/sidebar.svg"
+        }
+      ]
+    },
+    "views": {
+      "dbsqlWorkbench": [
+        {
+          "id": "dbsqlWorkbench.connections",
+          "name": "Connections",
+          "icon": "media/sidebar.svg",
+          "contextualTitle": "Databricks SQL"
+        },
+        {
+          "id": "dbsqlWorkbench.history",
+          "name": "Query History",
+          "icon": "media/sidebar.svg",
+          "contextualTitle": "Databricks SQL"
+        }
+      ],
+      "dbsqlWorkbenchResults": [
+        {
+          "type": "webview",
+          "id": "dbsqlWorkbench.results",
+          "name": "Results",
+          "icon": "media/sidebar.svg",
+          "contextualTitle": "Databricks SQL"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "dbsqlWorkbench.connections",
+        "contents": "No Databricks SQL connections yet.\n[Add Connection](command:dbsqlWorkbench.addConnection)\nOn a company network that inspects TLS, set up your corporate certificate first.\n[Set Up Corporate Certificate](command:dbsqlWorkbench.setUpCertificate)\n[Read the guide](https://github.com/NotSujanSharma/sql-workbench-for-databricks#readme)"
+      },
+      {
+        "view": "dbsqlWorkbench.history",
+        "contents": "No queries yet. Queries you run with Ctrl+Enter (Cmd+Enter on macOS) appear here, so you can open or run them again.\nHistory stays on this computer and never includes results."
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc -p . --noEmit",
+    "pretest": "tsc -p tsconfig.test.json",
+    "test": "node --test \"out/test/*.test.js\"",
+    "package": "npm run typecheck && vsce package --no-dependencies",
+    "vscode:prepublish": "node esbuild.mjs --production",
+    "vsce:publish": "vsce publish --no-dependencies"
+  },
+  "dependencies": {
+    "@azure/identity": "^4.14.1",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/vscode": "1.95.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3"
+  }
+}
